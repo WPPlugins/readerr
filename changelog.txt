@@ -1,0 +1,53 @@
+= Changelog of older versions =
+
+Recent versions are in readme.txt.
+
+= 0.7.5 =
+* Posts over 40,000 characters get the status "Text too long - no audio"; the character estimate warns before you save.
+
+= 0.7.4 =
+* No long dashes in texts; the AI label uses a plain hyphen.
+* The account notice (for example, the trial has ended) is moved below the header on the settings screen, so the header stays on one row.
+
+= 0.7.3 =
+* The "Help" link on the settings screen opens the new help centre.
+* The Readerr block shows a selection frame and toolbar in the block editor.
+* The post editor panel and the Readerr block are now translated (their texts stayed in English).
+* The installation steps no longer ask you to choose the default voice in WordPress; it is set in your Readerr panel.
+* Links to the matching help topics next to the audio status, the character estimate and "Keep current audio" in the post editor, and next to the language, voice, player position, published posts and usage lines on the settings screen.
+* Brand name written as Readerr.
+
+= 0.7.2 =
+* The post editor's character estimate counts what Readerr bills: only text blocks, without image captions, embeds and boxes marked readerr-skip (it used to count the whole post).
+* "Character limit reached - no audio" replaces "Monthly limit reached", which was wrong for a trial, and the editor links to the plans.
+
+= 0.7.1 =
+* A file released in the Readerr panel after the review hold reaches the post within ten minutes (was up to six hours), and the post keeps its "coming soon" placeholder meanwhile.
+* After an update the post editor shows the current default voice at once.
+
+= 0.7.0 =
+* The plugin tells the Readerr service which plugin, WordPress and PHP versions it runs; your Readerr panel shows the plugin version.
+* A default voice changed in the Readerr panel shows on the settings screen at once and in the post editor within an hour (was up to a day).
+* "Settings" link on the Plugins screen.
+
+= 0.6.2 =
+* Listen to a short sample of the default voice in the settings.
+
+= 0.6.1 =
+* Runs on PHP 7.4 and newer (was 8.1).
+
+= 0.6.0 =
+* Pick the player's colour in the settings: blue, ink, green, red or yellow, each readable in the light and the dark scheme, with a live preview.
+* The settings page shows the Readerr logo and links to your panel and to help, and says what to do when the voice is not shown yet.
+
+= 0.5.0 =
+* Updating a published post keeps its current audio by default; new audio only when you ask for it in the editor, when the voice changes, or when the settings say so. The editor shows when the audio is from an earlier version of the post.
+
+= 0.4.0 =
+* Hides the player after the trial or subscription ends, and brings it back after payment.
+
+= 0.3.0 =
+* Deletes the audio when a post is trashed or deleted.
+
+= 0.2.0 =
+* Readerr block, player position setting and shortcode, audio for scheduled posts, Polish, German and French translations.

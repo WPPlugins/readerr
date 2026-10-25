@@ -1,0 +1,25 @@
+{
+  "name": "readerr/wp-plugin",
+  "description": "Sends published posts to Readerr for AI-read audio and shows it with its AI label.",
+  "type": "wordpress-plugin",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": ">=7.4",
+    "woocommerce/action-scheduler": "4.2.0"
+  },
+  "require-dev": {
+    "dealerdirect/phpcodesniffer-composer-installer": "1.2.1",
+    "phpcompatibility/phpcompatibility-wp": "2.1.8",
+    "phpunit/phpunit": "^9.6",
+    "wp-coding-standards/wpcs": "3.4.1",
+    "wp-phpunit/wp-phpunit": "7.1.0",
+    "yoast/phpunit-polyfills": "^2.0"
+  },
+  "config": {
+    "platform": { "php": "8.1" },
+    "sort-packages": true,
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    }
+  }
+}

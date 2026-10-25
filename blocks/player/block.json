@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "readerr/player",
+	"title": "Readerr player",
+	"category": "widgets",
+	"icon": "format-audio",
+	"description": "Marks where the Readerr audio player appears in this article.",
+	"textdomain": "readerr",
+	"supports": {
+		"multiple": false,
+		"html": false,
+		"reusable": false
+	}
+}
