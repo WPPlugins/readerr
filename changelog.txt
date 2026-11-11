@@ -2,6 +2,12 @@
 
 Recent versions are in readme.txt.
 
+= 0.7.6 =
+* Password-protected posts are never sent and show no player; a post with audio that gets a password has its audio deleted.
+* Deleting the plugin removes its settings, API key, cached data and scheduled jobs. Posts that were password-protected before this version have their audio deleted once, in the background.
+* A note next to the API key says that saving it connects the site to Readerr, and the plugin suggests privacy policy text. The colour preview on the settings screen appears only after you save an API key.
+* The player script carries the plugin version; the editor's switch, voice and update choice are no longer readable by visitors in the REST API.
+
 = 0.7.5 =
 * Posts over 40,000 characters get the status "Text too long - no audio"; the character estimate warns before you save.
 

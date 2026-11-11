@@ -4,7 +4,7 @@ Tags: text to speech, audio, tts, accessibility, audio player
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.7.7
+Stable tag: 0.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,7 +19,7 @@ Readerr turns your published posts into MP3s read by an AI voice - posts that ar
 What makes it different from plugins that read the page aloud in the visitor's browser:
 
 * The audio is made once, in advance, and saved as an MP3, so visitors need no browser voice.
-* The text is prepared before it is read, so numbers, dates, abbreviations and names come out right in Polish, German, French and English.
+* The text is prepared before it is read, so numbers, dates, abbreviations and names come out right in Polish, German, French, English, Spanish, Portuguese, Italian and Dutch.
 * A visible "read by AI" label sits in the player, in the language of the article.
 * The player sets no cookies and uses no localStorage or sessionStorage. Audio loads only after the reader presses play (`preload="none"`).
 * Updating a published post keeps its current audio by default. Ask for new audio in the editor with one checkbox, or switch the default in the settings. A new voice always makes new audio.
@@ -112,19 +112,19 @@ Deleting the plugin removes its settings, API key, cached data and scheduled job
 
 == Changelog ==
 
+= 0.8.0 =
+* Articles in Spanish, Portuguese, Italian and Dutch. The article language now defaults to the site language.
+
 = 0.7.7 =
 * Requires WordPress 6.9 or later (Action Scheduler 4.2.0).
 * Translations now come from translate.wordpress.org; the plugin no longer ships its own translation files.
 
-= 0.7.6 =
-* Password-protected posts are never sent and show no player; a post with audio that gets a password has its audio deleted.
-* Deleting the plugin removes its settings, API key, cached data and scheduled jobs. Posts that were password-protected before this version have their audio deleted once, in the background.
-* A note next to the API key says that saving it connects the site to Readerr, and the plugin suggests privacy policy text. The colour preview on the settings screen appears only after you save an API key.
-* The player script carries the plugin version; the editor's switch, voice and update choice are no longer readable by visitors in the REST API.
-
 Older versions: see changelog.txt.
 
 == Upgrade Notice ==
+
+= 0.8.0 =
+Adds Spanish, Portuguese, Italian and Dutch. Sites that never saved a language now follow the site language.
 
 = 0.7.7 =
 Requires WordPress 6.9 or later.

@@ -18,6 +18,10 @@ final class Readerr_Render {
 		'de' => 'KI-generiertes Audio (Readerr) - kann Fehler enthalten',
 		'fr' => 'Audio généré par IA (Readerr) - peut contenir des erreurs',
 		'en' => 'AI-generated audio (Readerr) - may contain errors',
+		'es' => 'Audio generado por IA (Readerr) - puede contener errores',
+		'pt' => 'Áudio gerado por IA (Readerr) - pode conter erros',
+		'it' => 'Audio generato dall\'IA (Readerr) - può contenere errori',
+		'nl' => 'Door AI gegenereerde audio (Readerr) - kan fouten bevatten',
 	);
 
 	/**
@@ -33,6 +37,10 @@ final class Readerr_Render {
 		'de' => 'Audioversion in Vorbereitung',
 		'fr' => 'Version audio en préparation',
 		'en' => 'Audio version coming soon',
+		'es' => 'Versión de audio en preparación',
+		'pt' => 'Versão em áudio em preparação',
+		'it' => 'Versione audio in preparazione',
+		'nl' => 'Audioversie in voorbereiding',
 	);
 
 	/** Spec §12: an older placeholder is a promise nobody is keeping. */

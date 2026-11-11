@@ -11,7 +11,19 @@ defined( 'ABSPATH' ) || exit;
 final class Readerr_Settings {
 	public const OPTIONS    = 'readerr_settings';
 	public const KEY_OPTION = 'readerr_api_key';
-	public const LANGS      = array( 'pl', 'de', 'fr', 'en' );
+	public const LANGS      = array( 'pl', 'de', 'fr', 'en', 'es', 'pt', 'it', 'nl' );
+
+	/** Native names for the language select; names of languages are not translated. */
+	public const LANG_NAMES = array(
+		'pl' => 'Polski',
+		'de' => 'Deutsch',
+		'fr' => 'Français',
+		'en' => 'English',
+		'es' => 'Español',
+		'pt' => 'Português',
+		'it' => 'Italiano',
+		'nl' => 'Nederlands',
+	);
 	// Where the player lands in the article. A post carrying the
 	// [readerr_player] shortcode overrides this, and 'manual' leaves the
 	// shortcode as the only way in.
@@ -147,7 +159,23 @@ final class Readerr_Settings {
 			return defined( $constant ) ? constant( $constant ) : self::INFRA[ $name ]['production'];
 		}
 		$options = get_option( self::OPTIONS, array() );
-		return is_array( $options ) && array_key_exists( $name, $options ) ? $options[ $name ] : self::DEFAULTS[ $name ];
+		if ( is_array( $options ) && array_key_exists( $name, $options ) ) {
+			return $options[ $name ];
+		}
+		return 'lang' === $name ? self::default_lang() : self::DEFAULTS[ $name ];
+	}
+
+	/**
+	 * The article language a site gets until it saves one: the site locale's
+	 * language when we support it, English otherwise. Only "xx" and "xx_YY..."
+	 * count, so a three-letter locale such as "fur" never matches a two-letter code.
+	 */
+	public static function default_lang(): string {
+		if ( ! preg_match( '/^([a-z]{2})(?:_|$)/i', (string) get_locale(), $match ) ) {
+			return 'en';
+		}
+		$lang = strtolower( $match[1] );
+		return in_array( $lang, self::LANGS, true ) ? $lang : 'en';
 	}
 
 	/** Whether $name (one of the INFRA keys) is overridden from wp-config.php. */
@@ -179,7 +207,8 @@ final class Readerr_Settings {
 				'type'              => 'array',
 				'sanitize_callback' => array( self::class, 'sanitize' ),
 				'show_in_rest'      => false,
-				'default'           => self::DEFAULTS,
+				// No 'lang': an unsaved language follows the site locale (default_lang()).
+				'default'           => array_diff_key( self::DEFAULTS, array( 'lang' => 1 ) ),
 			)
 		);
 		register_setting(
@@ -412,7 +441,7 @@ final class Readerr_Settings {
 					<tr><th><label for="readerr-lang"><?php esc_html_e( 'Article language', 'readerr' ); ?></label></th>
 						<td><select id="readerr-lang" name="<?php echo esc_attr( $name ); ?>[lang]">
 							<?php foreach ( self::LANGS as $lang ) : ?>
-								<option value="<?php echo esc_attr( $lang ); ?>" <?php selected( self::get( 'lang' ), $lang ); ?>><?php echo esc_html( $lang ); ?></option>
+								<option value="<?php echo esc_attr( $lang ); ?>" <?php selected( self::get( 'lang' ), $lang ); ?>><?php echo esc_html( self::LANG_NAMES[ $lang ] ); ?></option>
 							<?php endforeach; ?>
 						</select>
 							<p class="description"><?php self::render_help_link( 'choose-voice-and-language', __( 'Choosing a voice and a language', 'readerr' ) ); ?></p></td></tr>
