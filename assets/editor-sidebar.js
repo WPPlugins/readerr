@@ -16,6 +16,9 @@
 	// Help-centre topics (https://readerr.app/help/<slug>); opened in a new tab so the editor keeps its state.
 	var HELP_BASE = 'https://readerr.app/help/';
 
+	// The panel's controls carry no bottom margin of their own (WordPress 7.1 and 7.2).
+	var GAP = { marginBottom: '16px' };
+
 	function helpLink( slug, label ) {
 		return el( 'a', { href: HELP_BASE + slug, target: '_blank', rel: 'noopener' }, label );
 	}
@@ -227,27 +230,27 @@
 			PluginDocumentSettingPanel,
 			{ name: 'readerr', title: __( 'Readerr audio', 'readerr' ) },
 			graceNotice(),
-			el( CheckboxControl, {
+			el( 'div', { style: GAP }, el( CheckboxControl, {
 				label: __( 'Generate audio', 'readerr' ),
 				checked: enabled,
 				onChange: function ( value ) {
 					update( '_readerr_enabled', value ? 'yes' : 'no' );
 				}
-			} ),
-			el( SelectControl, {
+			} ) ),
+			el( 'div', { style: GAP }, el( SelectControl, {
 				label: __( 'Voice', 'readerr' ),
 				value: meta._readerr_voice || '',
 				options: config.voices,
 				onChange: function ( value ) {
 					update( '_readerr_voice', value );
 				}
-			} ),
+			} ) ),
 			stale ? el(
 				Notice,
 				{ status: 'info', isDismissible: false },
 				el( 'p', null, __( 'Audio is from an earlier version of this post.', 'readerr' ) )
 			) : null,
-			canKeep ? el( CheckboxControl, {
+			canKeep ? el( 'div', { style: GAP }, el( CheckboxControl, {
 				label: __( 'Keep current audio', 'readerr' ),
 				help: el(
 					Fragment,
@@ -261,7 +264,7 @@
 					var wanted = value ? 'keep' : 'regenerate';
 					update( '_readerr_on_save', wanted === config.onUpdate ? '' : wanted );
 				}
-			} ) : null,
+			} ) ) : null,
 			el( 'p', null, cost, ' ', helpLink( 'characters-and-limits', __( 'How characters are counted', 'readerr' ) ) ),
 			el( 'p', null, sprintf(
 				/* translators: %s: status label, e.g. "Queued" */

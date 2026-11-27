@@ -1,10 +1,10 @@
-=== Readerr ===
+=== Readerr - Every article, read aloud ===
 Contributors: readerr
 Tags: text to speech, audio, tts, accessibility, audio player
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.8.0
+Stable tag: 0.8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -112,19 +112,20 @@ Deleting the plugin removes its settings, API key, cached data and scheduled job
 
 == Changelog ==
 
+= 0.8.1 =
+* Tested with WordPress 7.2 and PHP 8.6.
+* New display name: Readerr - Every article, read aloud.
+* More space between the controls in the Readerr panel of the post editor.
+
 = 0.8.0 =
 * Articles in Spanish, Portuguese, Italian and Dutch. The article language now defaults to the site language.
-
-= 0.7.7 =
-* Requires WordPress 6.9 or later (Action Scheduler 4.2.0).
-* Translations now come from translate.wordpress.org; the plugin no longer ships its own translation files.
 
 Older versions: see changelog.txt.
 
 == Upgrade Notice ==
 
+= 0.8.1 =
+Compatible with WordPress 7.2 and PHP 8.6. No changes to settings or audio.
+
 = 0.8.0 =
 Adds Spanish, Portuguese, Italian and Dutch. Sites that never saved a language now follow the site language.
-
-= 0.7.7 =
-Requires WordPress 6.9 or later.

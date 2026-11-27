@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       Readerr
+ * Plugin Name:       Readerr - Every article, read aloud
  * Plugin URI:        https://readerr.app/integrations
  * Description:       Let readers listen to your articles. Readerr turns your published posts (long enough, with audio switched on) into natural AI-read audio and adds a light, cookie-free player with a visible AI label.
- * Version:           0.8.0
+ * Version:           0.8.1
  * Requires at least: 6.9
  * Requires PHP:      7.4
  * Author:            Readerr
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const READERR_VERSION = '0.8.0';
+const READERR_VERSION = '0.8.1';
 const READERR_FILE    = __FILE__;
 
 // Action Scheduler is loaded through its own single-instance loader, not

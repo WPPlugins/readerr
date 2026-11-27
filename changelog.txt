@@ -2,6 +2,10 @@
 
 Recent versions are in readme.txt.
 
+= 0.7.7 =
+* Requires WordPress 6.9 or later (Action Scheduler 4.2.0).
+* Translations now come from translate.wordpress.org; the plugin no longer ships its own translation files.
+
 = 0.7.6 =
 * Password-protected posts are never sent and show no player; a post with audio that gets a password has its audio deleted.
 * Deleting the plugin removes its settings, API key, cached data and scheduled jobs. Posts that were password-protected before this version have their audio deleted once, in the background.
